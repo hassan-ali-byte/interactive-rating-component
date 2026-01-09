@@ -194,7 +194,7 @@ CSS is organized with **scalability, clarity, and maintainability** in mind:
 
 ## 🌐 Live Demo
 
-[Click here to view live demo](#)
+[Click here to view live demo](https://interactive-rating-component-js-rho.vercel.app/)
 
 ---
 
