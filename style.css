@@ -1,0 +1,380 @@
+/*
+ css reset
+ */
+
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* 2. Remove default margin padding */
+*:not(dialog) {
+    margin: 0;
+    padding: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        interpolate-size: allow-keywords;
+    }
+}
+
+body {
+    /* 4. Add accessible line-height */
+    line-height: 1.5;
+    /* 5. Improve text rendering */
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+    text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+    isolation: isolate;
+}
+
+/* css variables */
+
+:root {
+    /* ## Colors */
+
+    /* ### Primary */
+
+    --primary-500: hsl(25, 97%, 53%);
+
+    /* ### Neutral */
+
+    --neutral-100: hsl(0, 100%, 100%);
+    --neutral-500: hsl(217, 12%, 63%);
+    --neutral-800: hsl(218, 16%, 20%);
+    --neutral-900: hsl(213, 19%, 18%);
+    --neutral-950: hsl(216, 12%, 8%);
+
+    /* font stuff */
+    --ff-base: "Overpass", sans-serif;
+    --fw-light: 400;
+    --fw-bold: 700;
+
+
+}
+
+/* base styling */
+body {
+    background-color: var(--neutral-950);
+    font-family: var(--ff-base);
+}
+
+/* for screen readers */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* component styling */
+.card-container {
+    padding: 4rem 1rem;
+    min-height: 93vh;
+    display: grid;
+    place-items: center;
+
+}
+
+.card-states {
+    max-width: 375px;
+    border-radius: 1em;
+    overflow: hidden;
+    box-shadow: 5px 5px 10px rgba(46, 46, 46, 0.1803921569);
+}
+
+/* base styling for rating and thanks states */
+.rating,
+.thanks {
+    display: grid;
+    gap: 1.2rem;
+    padding: 1.5rem 1.2rem;
+    background: linear-gradient(45deg, hsl(212, 21%, 12%) 10%, hsl(213, 19%, 18%) 70%);
+}
+
+/* inactive state of rating */
+.card-states .rating.in-active {
+    display: none;
+}
+
+.rating-title,
+.thanks-title {
+    color: var(--neutral-100);
+    font-weight: var(--fw-bold);
+    font-size: clamp(1.8rem, 0.85rem + 2.533vw, 2.75rem);
+}
+
+.rating-desc,
+.thanks-msg {
+    color: var(--neutral-500);
+    line-height: 1.5;
+    font-size: clamp(0.9rem, 0.6rem + 0.8vw, 1.2rem);
+}
+
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background-color: var(--neutral-800);
+}
+
+.logo img {
+    width: 16px;
+}
+
+.fieldset {
+    border: none;
+    position: relative;
+}
+
+.rating-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+
+}
+
+.rating-option {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--neutral-500);
+    background-color: var(--neutral-800);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    transition: background-color .2s ease, color .2s ease;
+    cursor: pointer;
+}
+
+.rating-option:hover {
+    background-color: var(--primary-500);
+    color: var(--neutral-950);
+}
+
+
+
+.rating-option:has(input:checked) {
+    background-color: var(--neutral-100);
+    color: var(--neutral-950);
+}
+
+input[type='radio'] {
+    appearance: none;
+}
+
+.error-msg {
+    display: none;
+    align-items: center;
+    gap: .5rem;
+    position: absolute;
+    top: -60px;
+    left: 0;
+    padding: .75rem;
+    border-radius: .5em;
+    background-color: var(--neutral-950);
+    color: var(--neutral-100);
+    font-size: .9rem;
+    text-transform: capitalize;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.error-msg::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 15px;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid var(--neutral-950);
+
+}
+
+/* active state of error msg */
+.error-msg.show {
+    display: flex;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 1.3rem;
+    padding: .75rem;
+    border: none;
+    outline: none;
+    border-radius: 1.5em;
+    background-color: var(--primary-500);
+    font-size: 1.2rem;
+    font-weight: var(--fw-light);
+    transition: background-color .2s ease;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background-color: var(--neutral-100);
+}
+.submit-btn:focus-visible{
+    outline: 2px solid var(--primary-500);
+    outline-offset: 3px;
+}
+
+.card-states .thanks {
+    display: none;
+    place-items: center;
+    position: relative;
+}
+
+/* active state of thanks */
+.card-states .thanks.active {
+    display: grid;
+}
+
+.thanks-close_btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border: none;
+    outline: none;
+    background: var(--primary-500);
+    border-radius: 50%;
+    overflow: hidden;
+    position: absolute;
+    right: 15px;
+    top: 20px;
+    cursor: pointer;
+}
+
+
+
+.card-states .thanks-msg {
+    text-align: center;
+    font-size: 1rem;
+}
+
+.thanks-status {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: .5rem 1rem;
+    border-radius: 1.5em;
+    color: var(--primary-500);
+    background-color: var(--neutral-800);
+    font-size: .9rem;
+    font-weight: var(--fw-light);
+    word-spacing: 2px;
+}
+
+.thanks-status .user-selected {
+    padding: 0 .2rem;
+}
+
+/* footer */
+.attribution {
+    text-align: center;
+    color: var(--neutral-500);
+
+}
+
+.attribution a {
+    color: var(--primary-500);
+    font-size: 1.4rem;
+    font-weight: var(--fw-bold);
+    transition: color .2s ease;
+}
+
+.attribution a:hover {
+    color: var(--neutral-100);
+}
+
+/* media queries */
+@media (min-width: 52em) {
+    .card-states {
+        max-width: 500px;
+    }
+
+    .rating,
+    .thanks {
+        gap: 1.6rem;
+        padding: 2rem 3rem;
+    }
+
+    .rating-option {
+        width: 55px;
+        height: 55px;
+        font-size: 1.2rem;
+    }
+
+    .submit-btn {
+        margin-top: 1.8rem;
+    }
+
+    .thanks-status {
+        font-size: 1.1rem;
+        padding: .75rem 1.75rem;
+    }
+}

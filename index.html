@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frontend Mentor | Interactive rating component</title>
+    <!-- icons -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- css -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="card-container">
+      <article class="rating-card">
+        <div class="card-states">
+          <section class="rating">
+            <div class="logo">
+              <img src="/images/icon-star.svg" alt="" />
+            </div>
+            <h1 class="rating-title">How did we do?</h1>
+            <p class="rating-desc">
+              Please let us know how we did with your support request. All
+              feedback is appreciated to help us improve our offering!
+            </p>
+
+            <form action="#" novalidate class="form">
+              <fieldset class="fieldset">
+                <legend class="sr-only">select rating</legend>
+                <div class="rating-options">
+                  <label class="rating-option">
+                    <input type="radio" name="ratingValue" value="1" />
+                    <span>1</span>
+                  </label>
+
+                  <label class="rating-option">
+                    <input type="radio" name="ratingValue" value="2" />
+                    <span>2</span>
+                  </label>
+
+                  <label class="rating-option">
+                    <input type="radio" name="ratingValue" value="3" />
+                    <span>3</span>
+                  </label>
+
+                  <label class="rating-option">
+                    <input type="radio" name="ratingValue" value="4" />
+                    <span>4</span>
+                  </label>
+
+                  <label class="rating-option">
+                    <input type="radio" name="ratingValue" value="5" />
+                    <span>5</span>
+                  </label>
+                </div>
+                <p class="error-msg" role="alert"> <span>Please select a rating</span> <i class="fa-solid fa-triangle-exclamation" style="color: #fc7413;"></i></p>
+                <button type="submit" class="submit-btn">Submit</button>
+              </fieldset>
+            </form>
+          </section>
+          <section class="thanks">
+            <button aria-label="close" class="thanks-close_btn" >
+              <i class="fa-solid fa-xmark fa-xl " style="color: hsl(216, 12%, 8%);"></i>
+            </button>
+            
+            <div><img src="images/illustration-thank-you.svg" alt="" /></div>
+            <p class="thanks-status">
+              You selected <span class="user-selected">0</span> out of 5
+            </p>
+            <h2 class="thanks-title">Thank you!</h2>
+            <p class="thanks-msg">
+              We appreciate you taking the time to give a rating. If you ever
+              need more support, don’t hesitate to get in touch!
+            </p>
+          </section>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+  <p class="attribution">
+     Coded by <a href="#">Hassan Ali</a>.
+    </p>
+</footer>
+    <script src="script.js"></script>
+  </body>
+</html>
