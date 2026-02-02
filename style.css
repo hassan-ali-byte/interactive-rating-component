@@ -216,7 +216,7 @@ body {
 }
 
 .rating-option:focus-within {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--primary-500);
   outline-offset: 4px;
 }
 
