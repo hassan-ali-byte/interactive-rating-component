@@ -215,6 +215,10 @@ body {
     color: var(--neutral-950);
 }
 
+.rating-option:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
 
 
 .rating-option:has(input:checked) {
