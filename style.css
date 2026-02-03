@@ -215,11 +215,13 @@ body {
     color: var(--neutral-950);
 }
 
-.rating-option:focus-within {
-  outline: 2px solid var(--primary-500);
-  outline-offset: 4px;
-}
 
+
+/* Keyboard-only focus */
+.rating-option:has(input:focus-visible) {
+    outline: 2px solid var(--primary-500);
+    outline-offset: 4px;
+}
 
 .rating-option:has(input:checked) {
     background-color: var(--neutral-100);
@@ -280,7 +282,8 @@ input[type='radio'] {
 .submit-btn:hover {
     background-color: var(--neutral-100);
 }
-.submit-btn:focus-visible{
+
+.submit-btn:focus-visible {
     outline: 2px solid var(--primary-500);
     outline-offset: 3px;
 }
@@ -295,6 +298,7 @@ input[type='radio'] {
 .card-states .thanks.active {
     display: grid;
 }
+
 
 .thanks-close_btn {
     display: flex;
@@ -313,6 +317,10 @@ input[type='radio'] {
     cursor: pointer;
 }
 
+.thanks-close_btn:focus-visible {
+    outline: 2px solid var(--primary-500);
+    outline-offset: 4px;
+}
 
 
 .card-states .thanks-msg {
